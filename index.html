@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tejaswini Padadale | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- Global Styles & Variables --- */
+     :root {
+  --bg-color: #f4f4f4; /* Soft light grey background */
+  --primary-text-color: #1a1a1a; /* Dark text */
+  --secondary-text-color: #555555; /* Muted text */
+  --accent-color: #3b82f6; /* Blue accent */
+  --card-glass-color: rgba(240, 248, 255, 0.85); /* Soft blue-tinted glass */
+  --border-color: rgba(0, 0, 0, 0.08); /* Light border */
+    --shadow-color: rgba(0, 0, 0, 0.1); /* Soft shadow */}
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.15), transparent 30%),
+                  radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.15), transparent 35%),
+                  var(--bg-color);
+      color: var(--primary-text-color);
+      line-height: 1.6;
+      animation: moveGradient 20s infinite linear;
+    }
+
+    @keyframes moveGradient {
+      0% { background-position: 0% 0%; }
+      50% { background-position: 100% 100%; }
+      100% { background-position: 0% 0%; }
+    }
+
+    /* --- High-Performance Cursor Styles --- */
+    .cursor { display: none; }
+
+    @media (pointer: fine) {
+      * { cursor: none; }
+      .cursor {
+        display: block;
+        position: fixed;
+        top: 0; left: 0;
+        pointer-events: none;
+        z-index: 9999;
+        mix-blend-mode: difference;
+      }
+      .cursor-dot {
+        width: 10px; height: 10px;
+        background-color: var(--primary-text-color);
+        border-radius: 50%;
+        transition: transform 0.3s ease;
+      }
+      .cursor.active .cursor-dot {
+        transform: scale(3);
+        background-color: transparent;
+        border: 1px solid var(--primary-text-color);
+      }
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* --- Header & Navigation --- */
+    #main-header {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      padding: 1.5rem 0;
+      z-index: 1000;
+      transition: background-color 0.3s ease, border-bottom 0.3s ease;
+    }
+    #main-header.scrolled {
+      background-color: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+    }
+    #main-header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: var(--primary-text-color);
+      text-decoration: none;
+      z-index: 1001;
+    }
+    nav a {
+      color: var(--secondary-text-color);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      transition: color 0.3s ease;
+    }
+    nav a:hover {
+      color: var(--accent-color);
+    }
+
+    /* --- Hero Section --- */
+    #hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: left;
+    }
+    .hero-text span {
+      display: block;
+      font-size: 5rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+    #hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin-top: 1.5rem;
+      color: var(--secondary-text-color);
+    }
+
+    /* --- Sections --- */
+    .content-section { padding: 6rem 0; }
+    h2 {
+      font-size: 3rem;
+      font-weight: 900;
+      margin-bottom: 3rem;
+      color: var(--primary-text-color);
+    }
+    
+        /* --- Work / Projects --- */
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+    .project-card {
+      background-color: var(--card-glass-color);
+      backdrop-filter: blur(8px);
+      padding: 2.5rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-color);
+    }
+    .project-card h3 {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary-text-color);
+      font-weight: 700;
+    }
+    .project-card p {
+      color: var(--secondary-text-color);
+      margin-bottom: 1.5rem;
+    }
+    .project-link {
+      color: var(--accent-color);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* --- About Section --- */
+    #about p {
+      max-width: 800px;
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+    .about-buttons {
+      margin-bottom: 3rem;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+    .skills-grid h4 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      color: var(--primary-text-color);
+    }
+    .skills-grid ul {
+      list-style: none;
+      padding: 0;
+    }
+    .skills-grid li {
+      color: var(--secondary-text-color);
+    }
+
+    /* --- Availability Section --- */
+    .availability-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .status-card {
+      background-color: var(--card-glass-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .status-icon {
+      width: 48px;
+      height: 48px;
+      fill: var(--accent-color);
+      margin-bottom: 1rem;
+    }
+    .status-card h4 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .status-card p {
+      color: var(--secondary-text-color);
+      max-width: 40ch;
+    }
+
+    /* --- Contact Section --- */
+    #contact { text-align: center; }
+    .email-link {
+      display: block;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary-text-color);
+      margin-bottom: 2.5rem;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .email-link:hover {
+      color: var(--accent-color);
+    }
+
+    /* --- Buttons --- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1.5rem;
+      background-color: var(--card-glass-color);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--primary-text-color);
+      font-weight: bold;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+    .btn:hover {
+      background-color: rgba(255, 255, 255, 0.6);
+      border-color: var(--accent-color);
+    }
+    .btn svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--primary-text-color);
+    }
+    .social-button-grid {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* --- Footer --- */
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      color: var(--secondary-text-color);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* --- Animations --- */
+    .fade-in { opacity: 0; animation: fadeIn 0.8s ease-out forwards; }
+    .hero-text span:nth-child(1) { animation-delay: 0.2s; }
+    .hero-text span:nth-child(2) { animation-delay: 0.9s; }
+    #hero p.fade-in { animation-delay: 1.6s; }
+    @keyframes fadeIn { to { opacity: 1; } }
+
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+      will-change: opacity, transform;
+    }
+    .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+
+    /* --- Mobile & Tablet Responsiveness --- */
+    .mobile-nav-toggle { display: none; }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 1.5rem; }
+      .hero-text span { font-size: 3.5rem; }
+      h2 { font-size: 2.5rem; }
+      .email-link { font-size: 1.25rem; word-break: break-all; }
+      #hero { text-align: center; }
+
+      /* Mobile Navigation */
+      .mobile-nav-toggle {
+        display: block;
+        position: relative;
+        z-index: 1001;
+        background: none;
+        border: none;
+        padding: 0.5rem;
+      }
+      .mobile-nav-toggle .icon-hamburger,
+      .mobile-nav-toggle .icon-close {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: var(--primary-text-color);
+        position: relative;
+        transition: transform 0.3s ease;
+      }
+      .mobile-nav-toggle .icon-hamburger::before,
+      .mobile-nav-toggle .icon-hamburger::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: var(--primary-text-color);
+        transition: transform 0.3s ease, top 0.3s ease;
+      }
+      .mobile-nav-toggle .icon-hamburger::before { top: -8px; }
+      .mobile-nav-toggle .icon-hamburger::after { top: 8px; }
+
+      body.nav-open .icon-hamburger {
+        background: transparent;
+      }
+      body.nav-open .icon-hamburger::before {
+        top: 0;
+        transform: rotate(45deg);
+      }
+      body.nav-open .icon-hamburger::after {
+        top: 0;
+        transform: rotate(-45deg);
+      }
+
+      #main-nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100vh;
+        background-color: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(15px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        transition: right 0.5s ease-in-out;
+      }
+      body.nav-open #main-nav {
+        right: 0;
+      }
+      #main-nav a {
+        margin-left: 0;
+        font-size: 1.5rem;
+        color: var(--primary-text-color);
+      }
+    }
+  </style>
+</head>
+    <body>
+  <!-- Custom Cursor -->
+  <div class="cursor">
+    <div class="cursor-dot"></div>
+  </div>
+
+  <!-- Header -->
+  <header id="main-header">
+    <div class="container">
+      <a href="#" class="logo">Tejaswini Padadale</a>
+      <button class="mobile-nav-toggle" aria-label="Toggle navigation">
+        <span class="icon-hamburger"></span>
+      </button>
+      <nav id="main-nav">
+        <a href="#hero">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#availability">Availability</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="container">
+    <div class="hero-text">
+      <span class="fade-in">Hi, I'm Tejaswini Padadale</span>
+    </div>
+    <p class="fade-in">
+      Developer skilled in Python, HTML, JavaScript, React, SQL, and Power BI. Passionate about creating innovative, user-focused digital solutions.
+    </p>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="content-section container">
+    <h2 class="animate-on-scroll">About Me</h2>
+    <p class="animate-on-scroll">
+      A passionate developer with experience in full-stack development and data visualization. 
+      Skilled in Python, React, SQL, and Power BI, with a strong interest in building scalable, user-friendly applications.
+      My work blends clean UI/UX with data-driven insights to deliver impactful solutions.
+    </p>
+    <div class="about-buttons animate-on-scroll">
+      <a href="Tejaswini_Padadale_Resume.pdf" class="btn" target="_blank">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M12,19L8,15H10.5V12H13.5V15H16L12,19Z"/>
+        </svg>
+        <span>View My Resume</span>
+      </a>
+    </div>
+    <div class="skills-grid animate-on-scroll">
+  <div>
+    <h4>Languages</h4>
+    <ul>
+      <li>Python, HTML, CSS, JavaScript, SQL</li>
+    </ul>
+  </div>
+  <div>
+    <h4>Frameworks</h4>
+    <ul>
+      <li>React.js, Node.js, React Native</li>
+    </ul>
+  </div>
+  <div>
+    <h4>Databases & Tools</h4>
+    <ul>
+      <li>MySQL, MongoDB, Git, GitHub, Docker, Postman, VS Code</li>
+    </ul>
+  </div>
+  <div>
+    <h4>Data Visualisation</h4>
+    <ul>
+      <li>Power BI</li>
+    </ul>
+  </div>
+</div>
+
+
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="content-section container">
+    <h2 class="animate-on-scroll">Projects</h2>
+    <div class="project-grid">
+      <div class="project-card animate-on-scroll">
+        <h3>User Friendly chatbot</h3>
+<p>
+  Built a chatbot designed for seamless human-like conversations, providing immediate and accessible information. 
+  • Enhanced user experience through secure, accurate, and user-centric design principles. 
+  • Successfully integrated React and Node.js to achieve dynamic and responsive functionalities.
+</p>
+<a href="https://github.com/Teju-ap2003/user-friendly-chatbot.git" target="_blank" class="project-link">View Details &rarr;</a>
+</div>
+
+<div class="project-card animate-on-scroll">
+  <h3>Resume Builder Platform</h3>
+  <p>
+    Resume Builder Web Application built with React and FastAPI. Supports login, resume saving, and printable preview.
+  </p>
+  <a href="https://github.com/Teju-ap2003/resume-builder-fullstack.git" target="_blank" class="project-link">View Details &rarr;</a>
+</div>
+
+    </div>
+  </section>
+
+  <!-- Availability Section -->
+  <section id="availability" class="content-section container">
+    <h2 class="animate-on-scroll">Availability</h2>
+    <div class="availability-grid">
+      <div class="status-card animate-on-scroll">
+        <svg class="status-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"/>
+        </svg>
+        <h4>Open to Work</h4>
+        <p>Available for full-time roles in software development and data analytics.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="content-section container">
+    <h2 class="animate-on-scroll">Contact</h2>
+    <a href="mailto:tejaswini.padadale@gmail.com" class="email-link animate-on-scroll">
+      tejaswini.padadale@gmail.com
+    </a>
+    <div class="social-button-grid animate-on-scroll">
+      <a href="https://github.com/Teju-ap2003" class="btn">GitHub</a>
+      <a href="https://www.linkedin.com/in/tejaswini-padadale-922a0025a" class="btn">LinkedIn</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 Tejaswini Padadale. All rights reserved.
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Cursor
+    const cursor = document.querySelector('.cursor');
+    const cursorDot = document.querySelector('.cursor-dot');
+    document.addEventListener('mousemove', e => {
+      cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+    });
+    document.addEventListener('mousedown', () => cursor.classList.add('active'));
+    document.addEventListener('mouseup', () => cursor.classList.remove('active'));
+
+    // Scroll animations
+    const scrollElements = document.querySelectorAll(".animate-on-scroll");
+    const elementInView = (el, offset = 100) => el.getBoundingClientRect().top <= (window.innerHeight - offset);
+    const displayScrollElement = el => el.classList.add("visible");
+    const hideScrollElement = el => el.classList.remove("visible");
+    const handleScrollAnimation = () => {
+      scrollElements.forEach(el => {
+        if (elementInView(el)) displayScrollElement(el);
+        else hideScrollElement(el);
+      });
+    };
+    window.addEventListener("scroll", handleScrollAnimation);
+
+    // Mobile nav toggle
+    const navToggle = document.querySelector(".mobile-nav-toggle");
+    navToggle.addEventListener("click", () => {
+      document.body.classList.toggle("nav-open");
+    });
+
+    // Header scroll effect
+    const header = document.getElementById("main-header");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 50) header.classList.add("scrolled");
+      else header.classList.remove("scrolled");
+    });
+  </script>
+</body>
+</html>
